@@ -1,0 +1,347 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>AI Self-Healing Report</title>
+      <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f4f7f6; }
+        h1 { color: #2c3e50; }
+        .record { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #3498db; }
+        .success { border-left-color: #2ecc71; }
+        .failure { border-left-color: #e74c3c; }
+        .label { font-weight: bold; color: #7f8c8d; width: 150px; display: inline-block; }
+        .value { color: #2c3e50; }
+        .locator { font-family: monospace; background: #eee; padding: 2px 5px; border-radius: 3px; }
+        .reasoning { font-style: italic; color: #34495e; margin-top: 10px; }
+      </style>
+    </head>
+    <body>
+      <h1>AI Self-Healing History</h1>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:54:40</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The DOM context indicates that there is a submit input with type 'submit' and value 'Login', which should be treated as a button for the login action. Using the 'getByRole' locator with role 'button' and name 'Login' aligns perfectly with the attribute values of this submit input element, making it the best match for an interactive element intended for a click action.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:54:28</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Password', exact: false })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is a 'fill' on the password input field. The DOM reflects an input field with type 'password' that is suitable for this action. Using 'getByRole' with 'textbox' is appropriate for inputs of type 'password', and specifying the name 'Password' aligns with the placeholder attribute which typically guides users on what to fill. Exact matching is set to false to ensure broader matching, considering possible discrepancies in case or additional descriptive text in actual DOM scenarios.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:54:15</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByTestId('username')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action was to perform a 'fill', which indicates the target element is likely an input field. In the provided DOM context, the input field for the username has a data-test attribute with the value 'username'. Using getByTestId ensures a robust match based on a specific identifier intended for testing purposes. Since it precisely targets the username input, it is the most suitable option given the provided information.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:54:15</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart' }).first()</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action was a click, presumably on a button to interact with the product list, e.g., adding an item to the cart. The DOM contains multiple 'Add to cart' buttons, so using getByRole with the 'button' role and a partial match for the 'name' attribute gives us a robust locator. Since multiple elements match, '.first()' is appended to ensure strict mode compliance by selecting the first button, which might be part of a specific test scenario relating to adding the first item to the cart.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:52:35</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is a click on a 'LOG-IN' button. In the DOM context provided, there is an input element of type 'submit' with a value of 'Login'. This is the closest match to a button role with the intent to log in. Using getByRole ensures we are targeting the correct interactive element, and the name provided in the locator is exact, matching the 'value' attribute of the input. This aligns well with the Playwright's recommendation to use roles for robust locators, especially for interactive elements like buttons.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:52:22</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">98.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed locator was intended to interact with a password input element. The DOM context shows an input field for password with the placeholder 'Password'. Using the placeholder provides a robust way to locate the intended input element for the fill action, as it uniquely identifies the password field compared to other potential identifiers like IDs or test attributes, which might not be as reliable or unique.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:52:09</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart' }).first()</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The action is a 'click', which implies the target element should be interactive, such as a button. The DOM context provided shows multiple 'Add to cart' buttons representing each product, which are likely candidates for a primary button interaction on an inventory page. Since the exact failed locator '.btn_primary_wrong' suggests an attempt to click a primary action button, it's reasonable to conclude that the intended click was on the 'Add to cart' button related to the first product listed on the page. The use of '.first()' ensures it targets only one element, aligning with Playwright's strict locator criteria.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:52:09</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is a 'fill', which requires targeting an input element appropriate for entering text. In the given DOM context, the input for the username has a placeholder text 'Username'. Therefore, the locator using getByRole with 'textbox' and specifying 'Username' as the name is the most robust and strict option, ensuring that it targets the correct input field for the fill action. The use of getByRole with 'textbox' is preferred because it is semantic and aligns with the best practices for accessibility and automation, ensuring compatibility with strict mode by targeting a specific role.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:50:56</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The locator references a button element explicitly due to the 'type="submit"' and 'value="Login"' attributes, which typically render as a 'Login' button. The use of 'getByRole' with 'button' and 'name: Login' offers a precise and semantic way to locate this element, ensuring that the action can target it accurately for the intended 'click' operation. This approach adheres to Playwright's recommended practice prioritizing accessibility roles, aligning with your requirement to use 'getByRole' whenever possible. Additionally, DOM inspection indicates that there isn't another button with a similar 'name', hence strict mode compliance is maintained.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:50:44</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">98.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action was a 'fill', and the target element is likely an input field for entering the password. In the DOM, the input field for the password has a placeholder 'Password'. Using the placeholder to locate this input field is robust since it directly targets the intended element without ambiguity. The use of getByPlaceholder ensures that the correct input type is targeted for the fill action.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:50:32</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart' }).first()</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The original locator '.btn_primary_wrong' suggests the intended action is to click a button related to adding an item to the cart. In the provided DOM context, there are multiple 'Add to cart' buttons for different items. Using getByRole with 'button' and 'name' as 'Add to cart' combined with '.first()' ensures we target the first 'Add to cart' button on the inventory page. This approach maintains the Playwright strict locator strategy by specifying only one element to click.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:50:31</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The action intended is a 'fill' action, which generally applies to input fields. The XPath provided suggests the search was for a username input field. In the DOM context, an input element with type='text' is present with the placeholder 'Username' and data-test attribute 'username'. Using getByRole('textbox', { name: 'Username' }) takes advantage of accessibility querying, targeting the role of the element with human-readable labeling, ensuring robust and clear targeting within Playwright's strict mode.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:49:44</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is to click a button labeled 'LOG-IN', but the DOM suggests the button is labeled 'Login'. Using getByRole with the name 'Login' targets the button intended for the user login action. This method effectively leverages semantic HTML roles for accessibility and provides a precise match for the interaction.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:49:32</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is a 'fill' on an input element where the placeholder text is 'Password'. This matches the DOM context where there's an input field for the password with an empty value and a 'password' placeholder. Using getByPlaceholder ensures we are targeting the correct input without relying on the id, which seems to have been incorrect.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:49:19</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intention was to perform a 'fill' action, which requires the element to be an input, textarea, or contenteditable. The DOM context indicates that there is an input field for the username with the placeholder 'Username' and also an 'id' of 'user-name', suggesting this is the intended element for the 'fill' action. Using 'getByRole' is prioritized and 'textbox' is the appropriate role for a text input element that corresponds to the 'Username' in this context.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:48:16</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The test intended to click on a button labeled 'LOG-IN'. In the DOM context, there is an <input> element of type 'submit' with the value 'Login', which functions as a button. Using 'getByRole' is the most robust way to ensure accessibility standards are respected, and Playwright can reliably interact with the element. The exact match for 'Login' takes precedence as it aligns with the role-based selector strategy, and there are no variations (such as alternative casing) in the DOM.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:48:04</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is 'fill', and the DOM context shows an input element for a password with a placeholder 'Password'. It is also of type 'password' which matches the context of the action. Hence, using the getByPlaceholder method specifically looks for an input field with the placeholder 'Password', which is a robust way to locate this particular element for the fill action.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:47:54</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart' }).first()</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed locator was intended to find a button for a 'click' action related to inventory or cart interaction. On examining the DOM, each product has an 'Add to cart' button, which are visually interactive and likely intended for this action. While there are multiple 'Add to cart' buttons, using .first() ensures strict mode adherence, making this locator robust and likely aligns with the intended test logic that attempts to interact with the first product.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:47:52</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">98.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed locator intended to perform a 'fill' action, which is applicable to input elements. In the provided DOM context, the username input is represented with the role 'textbox'. Using 'getByRole' is prioritized as it is stricter and focuses on ARIA roles, which improves robustness. The provided name 'Username' matches with the placeholder attribute, ensuring an accurate locator.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:47:17</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action was to click a button related to logging in. The DOM context shows an input with type 'submit' and value 'Login', which is consistent with a button element. Using getByRole with 'button' and name 'Login' matches the action's intent to identify and interact with the login button element.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:47:06</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is to 'fill' an element, likely referring to an input field where the password should be entered. The correct input field for password is present in the DOM with a placeholder text 'Password', which aligns with the intended action. Using `getByPlaceholder('Password')` is the most straightforward and robust way to locate this particular input element for a fill action, ensuring the correct field is targeted.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:46:54</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart', exact: false }).first()</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The click action was likely intended for an 'Add to cart' button, as these are interactive elements that are typically clicked on an inventory page. Given multiple 'Add to cart' buttons on the page, we use 'exact: false' to match the button label without case sensitivity and '.first()' to select the first instance. This assumes that the initial button on the page is the intended target, which is a common pattern in automated tests to select the default or first option.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:46:53</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The DOM structure indicates an input field with a placeholder 'Username' and data-test attribute 'username'. This suggests the intent was to fill the username input, which can be reliably identified with the role 'textbox' and name 'Username'. The use of getByRole ensures accessibility compliance and robustness against small changes in the HTML structure.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:46:23</span></div>
+          <div><span class="label">Original:</span> <span class="locator">button:has-text("LOG-IN")</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action is a click on a button. The DOM shows an <input type='submit'> element which functions as a button with the text 'Login'. Playwright's getByRole('button') is the most robust and preferred method for interacting with elements expected to perform button functionalities. Using the accessible 'name' property as 'Login' exactly matches the form's submit button value. Hence, this locator is highly likely to succeed and accurately target the intended element.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:46:10</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByPlaceholder('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended 'fill' action is meant for a password input, as indicated by the 'FAILED LOCATOR: #wrong-password-id'. The DOM context shows an input element for the password with a placeholder 'Password'. Using 'getByPlaceholder' is appropriate here because there is no explicit 'label' associated with the password input, and the placeholder text is a direct and reliable way to identify the input field.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:45:55</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed locator '#wrong-user-name-id' seems to suggest that the intended target was an input element for entering a username. Given the DOM context, the input element with the placeholder 'Username' and associated attributes aligns well with such a purpose. Using getByRole('textbox', { name: 'Username' }) provides a semantically meaningful and robust locator that is less prone to changes in the DOM. It enhances consistency by leveraging the accessibility roles and labels, which is recommended for locating interactive input elements meant for text entry.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:45:55</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart', exact: false })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The test appears to have failed because it attempted to click on a button to add an item to the shopping cart. Based on the DOM context, there are several buttons with the text 'Add to cart', which indicates the user may have been trying to interact with these buttons. Using getByRole with { name: 'Add to cart', exact: false } is a robust way to locate any of these buttons, as it targets interactive elements that are meant to trigger a cart addition event.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:44:12</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByLabel('Password')</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">Although the DOM context does not explicitly show a label for the password field, the input element with id 'password' is intended for the password entry as it matches the typical usage pattern and placeholder text on similar login forms. Using 'getByLabel' is appropriate when assuming there might be a label associated not visible in the given context.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:44:01</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The 'fill' action is intended for input fields, and the DOM context shows an input element with placeholder 'Username'. Based on the DOM, the role 'textbox' is appropriate for input fields of type 'text'. Using 'getByRole' is preferred due to its robustness and accessibility alignment. Therefore, using 'getByRole' with the name 'Username' is an accurate and reliable choice for locating the element intended for the 'fill' action.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:44:00</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to cart', exact: false })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The action intended was a 'click' on a button. In the provided DOM, the closest match for a 'click' action would be the 'Add to cart' buttons available for each inventory item. Using 'getByRole' for 'button' with 'Add to cart' as the name, with 'exact: false' to ensure we don't miss due to potential casing or spacing differences, offers a direct and robust way to locate these buttons.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:40:39</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: { exact: false, value: 'Password' } })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The intended action was to fill a password input field. The correct element should be an input of type 'password', which matches with the element identified using the role-based locator. As there is no direct accessible name in the DOM, the use of { exact: false } ensures some flexibility while still targeting the input field. This makes it a robust and semantically accurate choice for locating the password field.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:40:27</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed action is a 'fill' which typically applies to input fields like textboxes. The intended element seems to be the username input field on the login page. Using role-based locators is preferred for accessibility and robustness. Since the error was with a locator indicating a username field and given the placeholder 'Username', getByRole('textbox') with the appropriate name matches expertly and is a more robust approach.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:40:27</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Open Menu' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The element intended for the 'click' action is likely interactive, such as a button or link, given the typical functionalities on the inventory page of an e-commerce site. The DOM context contains a button with 'Open Menu' as its accessible name. This matches the requirement of an interactive element suitable for a click action and closely aligns with typical usage on this page. Using getByRole with 'button' and the exact name 'Open Menu' ensures robustness and clarity in the locator.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:37:47</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-password-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Login' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The failed locator was likely intended to target the login button, typically a critical interactive element. Using 'getByRole' targets elements based on their role, which aligns with accessibility standards for buttons, making it a robust and future-proof approach. It directly uses the role and accessible name, ensuring it accurately targets the intended button despite changes in attributes or structure. This method increases confidence because it relies on role semantics rather than specific IDs or classes, which might change frequently in dynamic web applications.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:37:34</span></div>
+          <div><span class="label">Original:</span> <span class="locator">.btn_primary_wrong</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('button', { name: 'Add to Cart' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">90.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">The original locator likely intended to target a primary button on the inventory page, such as an 'Add to Cart' button. Using 'getByRole' with 'button' ensures that we target a button element, while specifying the accessible name 'Add to Cart' provides context, improving robustness by matching the text presented to screen readers. This approach enhances reliability and accessibility compliance, making it more robust against changes in the DOM structure that don't alter the role or accessible name.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/inventory.html" target="_blank">https://www.saucedemo.com/inventory.html</a></div>
+        </div>
+      
+        <div class="record success">
+          <div><span class="label">Timestamp:</span> <span class="value">2026-05-10 12:37:33</span></div>
+          <div><span class="label">Original:</span> <span class="locator">#wrong-user-name-id</span></div>
+          <div><span class="label">Healed:</span> <span class="locator">page.getByRole('textbox', { name: 'Username' })</span></div>
+          <div><span class="label">Confidence:</span> <span class="value">95.0%</span></div>
+          <div><span class="label">Reasoning:</span> <div class="reasoning">Using getByRole('textbox', { name: 'Username' }) leverages accessibility roles and names, providing a more robust and semantic way to locate the username input field. It ensures that the locator is based on the intention of the element's function (textbox role) and its label ('Username'), making it more resilient to changes in the underlying DOM structure compared to a CSS or XPath selector.</div></div>
+          <div><span class="label">URL:</span> <a href="https://www.saucedemo.com/" target="_blank">https://www.saucedemo.com/</a></div>
+        </div>
+      
+    </body>
+    </html>
+    

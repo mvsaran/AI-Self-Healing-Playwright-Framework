@@ -1,0 +1,20 @@
+[
+  {
+    "context": "Failed to click login button with selector '#wrong-login-id'",
+    "response": {
+      "recommendedLocator": "page.getByRole('button', { name: 'Login' })",
+      "locatorType": "role",
+      "confidence": 0.98,
+      "reasoning": "The element with id '#wrong-login-id' was not found. However, there is a button with text 'Login' which is the standard primary action for this page."
+    }
+  },
+  {
+    "context": "Failed to fill username with selector '#user-id-v2'",
+    "response": {
+      "recommendedLocator": "page.getByLabel('Username')",
+      "locatorType": "label",
+      "confidence": 0.95,
+      "reasoning": "The ID seems to have changed to something dynamic. Using the label is more stable as it relies on the user-visible text associated with the input field."
+    }
+  }
+]
